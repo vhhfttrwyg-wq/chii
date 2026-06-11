@@ -1,0 +1,499 @@
+/* ==========================================
+   全画面共通設定（ミントギャルベース）
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none !important; 
+}
+body {
+    background-color: #0b0e0d; 
+    color: #ffffff;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    animation: body-beat 2.5s infinite ease-in-out;
+}
+
+:root {
+    --mint: #2ae0b3; /* 画像に合わせたエッジの効いた最強ミント */
+    --mint-glow: rgba(42, 224, 179, 0.7);
+    --neon-pink: #ff3385; /* レオパードに映えるネオンピンク */
+    --pink-glow: rgba(255, 51, 133, 0.7);
+    --choco: #151a18; 
+    --dark-choco: #0b0e0d;
+}
+
+/* ==========================================
+   🎨 ストリート・グラフィティ背景演出
+   ========================================== */
+.graffiti-bg-text {
+    position: fixed;
+    top: 60px; left: 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9rem; font-weight: 900;
+    color: rgba(42, 224, 179, 0.04);
+    pointer-events: none;
+    z-index: 1;
+    letter-spacing: -5px;
+    transform: rotate(-8deg);
+    text-shadow: 2px 2px 0px rgba(255, 51, 133, 0.03);
+}
+
+.cyber-frame-deco {
+    position: fixed;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: bold;
+    color: rgba(42, 224, 179, 0.4);
+    text-shadow: 0 0 5px rgba(42, 224, 179, 0.2);
+    z-index: 3; pointer-events: none; letter-spacing: 1.5px;
+}
+.top-left { top: 25px; left: 30px; }
+.top-right { top: 25px; right: 30px; }
+.bottom-left { bottom: 25px; left: 30px; color: rgba(255, 51, 133, 0.4); }
+.bottom-right { bottom: 25px; right: 30px; color: rgba(255, 51, 133, 0.4); }
+
+/* ==========================================
+   🎧 BGM確認アラート画面
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(11, 14, 13, 0.97);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 10000; transition: opacity 0.4s ease; cursor: none !important;
+}
+.modal-box {
+    background: #151a18; border: 3px solid var(--mint);
+    padding: 40px; border-radius: 24px; text-align: center;
+    box-shadow: 0 0 30px var(--mint-glow); max-width: 450px; width: 90%;
+}
+.modal-box h2 {
+    font-family: 'Orbitron', sans-serif; color: #ffffff;
+    text-shadow: 0 0 10px var(--mint-glow); margin-bottom: 20px; border: none;
+}
+.modal-box p { font-size: 1.1rem; color: #ffffff; margin-bottom: 30px; font-weight: bold; }
+.modal-buttons { display: flex; gap: 20px; justify-content: center; }
+.modal-btn {
+    padding: 12px 35px; font-size: 1.1rem; font-weight: bold; border: 2px solid; border-radius: 12px;
+    background: transparent; transition: all 0.2s; cursor: none !important;
+}
+.modal-btn.yes { color: var(--mint); border-color: var(--mint); }
+.modal-btn.yes:hover { background: var(--mint); color: var(--dark-choco); box-shadow: 0 0 20px var(--mint-glow); }
+.modal-btn.no { color: var(--neon-pink); border-color: var(--neon-pink); }
+.modal-btn.no:hover { background: var(--neon-pink); color: #ffffff; box-shadow: 0 0 20px var(--pink-glow); }
+
+/* ==========================================
+   🔪 カスタムカミソリカーソル（最前面に絶対固定）
+   ========================================== */
+#custom-cursor {
+    width: 24px; height: 24px; border: 2px solid var(--mint);
+    background: rgba(42, 224, 179, 0.15); position: fixed;
+    transform: translate(-50%, -50%) rotate(45deg);
+    pointer-events: none; 
+    z-index: 99999; /* 🛠️ すべてのオーバーレイを力技で飛び越える最前面 */
+    box-shadow: 0 0 15px var(--mint-glow), inset 0 0 8px var(--mint-glow);
+    transition: width 0.1s, height 0.1s, background-color 0.1s;
+}
+body:active #custom-cursor {
+    width: 14px; height: 14px; background: var(--neon-pink); border-color: #ffffff;
+    box-shadow: 0 0 25px var(--pink-glow);
+}
+
+/* ==========================================
+   🍫 とろけるミントダークチョコ背景（スクロールで消えないようにfixedに修正）
+   ========================================== */
+.melting-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 210px;
+    background: var(--choco); z-index: 2;
+    filter: drop-shadow(0 4px 15px rgba(42, 224, 179, 0.3));
+    pointer-events: none;
+}
+.melting-bg::after {
+    content: ""; position: absolute; bottom: -55px; left: 0; width: 100%; height: 60px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V40C150,100,150,100,300,40C450-20,450-20,600,40C750,100,750,100,900,40C1050-20,1050-20,1200,40V0Z" fill="%23151a18"/></svg>');
+    background-size: 100% 100%;
+}
+
+/* ==========================================
+   🛠️ すべての画面共通：スクロール対応ベース
+   ========================================== */
+.screen {
+    position: fixed; 
+    top: 0; left: 0;
+    width: 100vw; height: 100vh; 
+    display: none; 
+    padding: 40px; 
+    padding-top: 250px;  /* とろけるチョコ背景と絶対に被らないための余白 */
+    padding-bottom: 150px; /* 下部メニューバーと被らないためのセーフティゾーン */
+    z-index: 5; 
+    pointer-events: none; 
+}
+
+/* 🛠️ アクティブな画面を縦スクロール可能にする */
+.screen.active { 
+    display: block; 
+    overflow-y: auto !important; 
+    overflow-x: hidden;
+    z-index: 10; 
+    pointer-events: auto; 
+    scroll-behavior: smooth;
+}
+
+/* ⛓️ 全画面共通：サイバーミントなスクロールバーのデザイン */
+.screen::-webkit-scrollbar { width: 6px; }
+.screen::-webkit-scrollbar-track { background: #0b0e0d; }
+.screen::-webkit-scrollbar-thumb { background: var(--mint); border-radius: 3px; box-shadow: 0 0 10px var(--mint-glow); }
+
+/* ==========================================
+   🏠 HOME画面専用：レイアウト最適化
+   ========================================== */
+.home-section-first {
+    width: 100%; 
+    min-height: calc(100vh - 360px); 
+    display: flex; justify-content: center; align-items: center; position: relative;
+    margin-bottom: 50px;
+}
+.home-section-second {
+    width: 100%; min-height: 50vh;
+    display: flex; justify-content: center; align-items: center;
+    padding: 60px 0 100px 0; position: relative; z-index: 11;
+}
+
+/* 🛠️ 【ここを上書き！】全ページのレイアウトを強制中央寄せ ＆ 折り返し対応に */
+.profile-layout, .projects-container, .links-container, .grid-container, .gal-magazine-layout {
+    margin: 0 auto; 
+    display: flex;          /* 💡 再びFlexboxの魔法をかける */
+    justify-content: center;/* 💡 横方向のド真ん中に寄せる */
+    align-items: center;    /* 💡 縦方向も中央に揃える */
+    flex-wrap: wrap;        /* 💡 画面が狭くなったら自動で綺麗に折り返す */
+    width: 100%;            /* 💡 画面いっぱいの幅の中で中央にする */
+}
+
+/* 🗂️ COLLECTIONのグリッドだけは、FlexboxではなくGridの並びを維持して中央寄せ */
+.grid-container {
+    display: grid !important; 
+    justify-content: center; /* 💡 グリッド全体を中央に寄せる */
+}
+
+/* ==========================================
+   🏠 HOME画面：雑誌切り抜き風カード ＆ テキスト発光
+   ========================================== */
+.character-container {
+    position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 2%; z-index: 1; pointer-events: none;
+}
+.gal-profile-card {
+    width: 240px; background: #ffffff; color: #111413;
+    padding: 20px 15px 12px 15px; border-radius: 4px;
+    box-shadow: 8px 8px 0px var(--choco), 0 10px 25px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; position: relative;
+    transform: rotate(-3deg); backdrop-filter: blur(2px);
+    border: 1px solid rgba(255,255,255,0.8);
+    pointer-events: auto; 
+}
+.right-card { transform: rotate(3deg); }
+
+.card-tape {
+    position: absolute; top: -15px; left: 30px;
+    background: rgba(42, 224, 179, 0.75); color: #fff;
+    padding: 4px 20px; font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: bold; letter-spacing: 1px;
+    transform: rotate(-2deg); box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+.black-tape { background: #111413; color: var(--mint); }
+.card-heart { font-size: 12px; font-weight: 900; color: var(--mint); text-align: left; margin-bottom: 8px; letter-spacing: 1px; }
+.pink-heart { color: var(--neon-pink); }
+
+.card-media-box {
+    width: 100%; height: 280px; background: #111413;
+    border-radius: 4px; display: flex; justify-content: center;
+    align-items: center; color: rgba(255,255,255,0.7);
+    font-size: 12px; font-weight: bold; margin-bottom: 12px;
+    overflow: hidden;
+}
+.card-info { text-align: left; font-size: 11px; font-weight: bold; line-height: 1.6; color: #333; font-family: sans-serif; }
+.card-info span { color: #888; font-family: 'Orbitron'; margin-right: 5px; }
+.card-barcode { font-family: 'Orbitron'; font-size: 10px; text-align: right; margin-top: 8px; opacity: 0.4; letter-spacing: 1px; }
+
+/* 📸 カードの中の画像フィット */
+.card-media-box img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center top; border-radius: 2px;
+}
+
+/* センターテキスト群 */
+.center-content { z-index: 11; text-align: center; pointer-events: auto; }
+.neon-tag {
+    display: inline-block; font-family: 'Orbitron', sans-serif; font-size: 0.85rem;
+    color: var(--mint); border: 2px solid var(--mint); padding: 4px 16px;
+    border-radius: 4px; letter-spacing: 2px; margin-bottom: 15px;
+    box-shadow: 0 0 15px var(--mint-glow); background: rgba(42,224,179,0.08);
+}
+h1 {
+    font-family: 'Orbitron', sans-serif; font-size: 4.8rem; color: #ffffff;
+    text-shadow: 0 0 10px var(--mint), 0 0 30px var(--mint-glow), 0 0 50px rgba(0,0,0,0.5);
+    letter-spacing: 4px; margin-bottom: 25px;
+}
+.copy { font-size: 1.35rem; letter-spacing: 3px; color: #f0e6e3; font-weight: bold; }
+.menhera-btn { color: var(--neon-pink); cursor: none; font-weight: bold; text-shadow: 0 0 8px var(--pink-glow); display: inline-block; }
+
+/* ⚡ ｢青｣と｢音｣の発光スタイル */
+.color-blue {
+    color: var(--mint);
+    text-shadow: 0 0 10px var(--mint-glow), 0 0 20px var(--mint-glow);
+    font-weight: 900;
+}
+.color-sound {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 20px rgba(42, 224, 179, 0.4);
+    font-weight: 900;
+}
+
+/* ─── 2段目：雑誌コラージュエリア ─── */
+.gal-magazine-layout { display: flex; width: 85%; max-width: 900px; gap: 50px; align-items: center; justify-content: center; pointer-events: auto; }
+.mag-left-column { flex: 1; text-align: left; }
+.giant-stroke-text {
+    font-family: 'Orbitron', sans-serif; font-size: 4.5rem; font-weight: 900; color: transparent;
+    -webkit-text-stroke: 2px var(--mint); letter-spacing: 4px; line-height: 1.1;
+    text-shadow: 0 0 15px rgba(42, 224, 179, 0.2);
+}
+.pink-stroke { -webkit-text-stroke: 2px var(--neon-pink); text-shadow: 0 0 15px rgba(255, 51, 133, 0.2); font-size: 3.5rem; margin-top: 5px; }
+
+.mag-right-column { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.sticky-note { background: #ffffff; color: #111413; padding: 25px; border-radius: 2px; box-shadow: 5px 5px 0px var(--neon-pink); transform: rotate(1deg); }
+.note-title { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 13px; border-bottom: 2px dashed #111413; padding-bottom: 8px; margin-bottom: 12px; color: #111413; }
+.note-list { list-style: none; font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: bold; line-height: 2; }
+.note-list li::before { content: "★ "; color: var(--neon-pink); }
+
+.mini-status-box {
+    border: 1px solid rgba(42, 224, 179, 0.3); background: rgba(17, 20, 19, 0.6);
+    padding: 10px 15px; font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: bold;
+    color: var(--mint); letter-spacing: 1px; display: flex; align-items: center; gap: 10px;
+}
+.status-dot { width: 6px; height: 6px; background: var(--mint); border-radius: 50%; display: inline-block; box-shadow: 0 0 8px var(--mint-glow); animation: blink 1s infinite alternate; }
+@keyframes blink { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+
+/* ==========================================
+   👤 2. PROFILE画面
+   ========================================== */
+.profile-layout { display: flex; gap: 40px; max-width: 1050px; width: 92%; z-index: 10; pointer-events: auto; }
+.profile-section, .music-section {
+    flex: 1; background: rgba(17, 20, 19, 0.95); 
+    border: 2px solid var(--mint); box-shadow: 0 0 30px rgba(42, 224, 179, 0.15);
+    padding: 35px; border-radius: 12px; backdrop-filter: blur(8px);
+}
+.music-section { border-color: var(--neon-pink); box-shadow: 0 0 30px rgba(255, 51, 133, 0.15); }
+
+h2 { 
+    font-family: 'Orbitron', sans-serif; color: #ffffff; font-size: 1.6rem;
+    margin-bottom: 20px; border-bottom: 2px dashed var(--mint); padding-bottom: 10px;
+    text-shadow: 0 0 10px var(--mint-glow); display: flex; justify-content: space-between; align-items: flex-end;
+}
+.sub-title { font-size: 0.8rem; color: var(--mint); font-family: 'Zen Maru Gothic'; opacity: 0.8; text-shadow: none; }
+.sub-title-pink { font-size: 0.8rem; color: var(--neon-pink); font-family: 'Zen Maru Gothic'; opacity: 0.8; text-shadow: none; }
+.music-section h2 { border-color: var(--neon-pink); text-shadow: 0 0 10px var(--pink-glow); }
+
+.bio-text { font-size: 0.95rem; line-height: 1.8; color: #e5d5d0; margin-bottom: 25px; }
+.meter-bar { width: 100%; height: 16px; background: #0b0e0d; border-radius: 4px; overflow: hidden; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.05); }
+.meter-fill { height: 100%; border-radius: 4px; box-shadow: 0 0 15px var(--glow-color); background: var(--fill-color); }
+
+.track {
+    padding: 16px; border: 1px dashed rgba(255, 51, 133, 0.35); margin-bottom: 14px; border-radius: 6px;
+    display: flex; justify-content: space-between; align-items: center; transition: all 0.3s;
+    background: rgba(255, 51, 133, 0.01);
+}
+.track:hover { 
+    border-style: solid; border-color: var(--neon-pink); background: rgba(255, 51, 133, 0.1); padding-left: 24px;
+    box-shadow: 0 0 20px rgba(255, 51, 133, 0.25);
+}
+.track::after { content: '★⚡'; color: var(--neon-pink); opacity: 0; font-size: 1.1rem; transition: opacity 0.3s; }
+.track:hover::after { opacity: 1; }
+
+/* ==========================================
+   🛠️ 3. PROJECTS画面
+   ========================================== */
+.projects-container { display: flex; gap: 35px; max-width: 950px; width: 92%; z-index: 10; pointer-events: auto; }
+.project-card {
+    flex: 1; background: rgba(17, 20, 19, 0.9); border: 2px solid var(--mint); padding: 35px; border-radius: 12px;
+    box-shadow: 0 0 25px rgba(42,224,179,0.1); backdrop-filter: blur(6px); position: relative; transition: transform 0.3s;
+}
+.project-card:hover { transform: translateY(-8px); }
+.pink-border { border-color: var(--neon-pink) !important; box-shadow: 0 0 25px rgba(255,51,133,0.1) !important; }
+.card-edge { position: absolute; top: 15px; right: 20px; font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--mint); font-weight: bold; }
+.project-card h3 { font-family: 'Orbitron', sans-serif; color: #ffffff; margin-bottom: 18px; font-size: 1.4rem; }
+.project-card p { font-size: 0.95rem; color: #e5d5d0; line-height: 1.7; }
+
+/* ==========================================
+   🗂️ 4. COLLECTION画面
+   ========================================== */
+.grid-container { display: grid; grid-template-columns: repeat(3, 115px); gap: 22px; z-index: 10; margin-top: 10px; pointer-events: auto; }
+.grid-item {
+    width: 115px; height: 115px; border: 2px dashed var(--mint); background: rgba(42, 224, 179, 0.02);
+    display: flex; justify-content: center; align-items: center; font-size: 11px; color: #ffffff;
+    font-family: 'Orbitron', sans-serif; font-weight: bold; border-radius: 4px; position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.item-id { position: absolute; top: 8px; left: 10px; font-size: 9px; opacity: 0.4; }
+.grid-item:hover {
+    border-style: solid; border-color: var(--neon-pink); background: rgba(255, 51, 133, 0.15);
+    box-shadow: 0 0 25px var(--pink-glow); transform: scale(1.25) rotate(-6deg);
+}
+
+/* ==========================================
+   🔗 5. LINKS画面
+   ========================================== */
+.links-container { display: flex; gap: 50px; z-index: 10; pointer-events: auto; }
+.link-card {
+    width: 200px; height: 200px; border: 3px solid var(--mint); background: var(--dark-choco);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-decoration: none; color: #ffffff; font-size: 1.25rem; font-weight: bold; border-radius: 12px;
+    transition: all 0.3s; box-shadow: 0 0 25px rgba(42, 224, 179, 0.15); position: relative;
+}
+.card-cross { position: absolute; top: 15px; left: 20px; font-size: 1.1rem; opacity: 0.4; }
+.link-card:first-child { border-color: #ffffff; box-shadow: 0 0 25px rgba(255,255,255,0.1); }
+.link-card:last-child { border-color: var(--neon-pink); box-shadow: 0 0 25px rgba(255, 51, 133, 0.15); }
+.link-card:hover { transform: translateY(-12px) scale(1.05); }
+.link-card:first-child:hover { background: #ffffff; color: #000000; box-shadow: 0 0 40px #ffffff; }
+.link-card:last-child:hover { background: var(--neon-pink); color: #ffffff; box-shadow: 0 0 40px var(--pink-glow); }
+.link-card span { font-size: 3.2rem; margin-bottom: 10px; font-family: 'Orbitron', sans-serif; }
+
+/* ==========================================
+   🍫 下部メニューバー
+   ========================================== */
+.menu-bar { position: fixed; bottom: 45px; display: flex; gap: 15px; z-index: 999; left: 50%; transform: translateX(-50%); }
+.menu-btn {
+    background: #151a18; color: var(--mint); border: 2px solid var(--mint);
+    padding: 14px 28px; font-family: 'Orbitron', sans-serif; font-weight: bold; font-size: 0.95rem;
+    letter-spacing: 1px; transition: all 0.2s; box-shadow: 0 0 10px rgba(42, 224, 179, 0.1);
+}
+.menu-btn:hover, .menu-btn.active { background: var(--mint); color: var(--dark-choco); box-shadow: 0 0 30px var(--mint-glow); }
+.menu-btn:active { transform: scale(0.92); }
+
+/* ==========================================
+   アニメーション・暴走モード
+   ========================================== */
+@keyframes body-beat {
+    0%, 100% { background-color: #0b0e0d; }
+    50% { background-color: #050706; }
+}
+
+body.glitch-mode { 
+    background-color: #0d0206 !important; 
+    animation: flash-red 0.4s infinite alternate !important; 
+}
+body.glitch-mode #custom-cursor { border-color: #ff0055 !important; background: rgba(255, 0, 85, 0.4) !important; box-shadow: 0 0 25px #ff0055 !important; }
+body.glitch-mode .melting-bg { background: #330011 !important; filter: drop-shadow(0 4px 20px #ff0055); }
+body.glitch-mode .melting-bg::after {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V40C150,100,150,100,300,40C450-20,450-20,600,40C750,100,750,100,900,40C1050-20,1050-20,1200,40V0Z" fill="%23330011"/></svg>');
+}
+body.glitch-mode .gal-profile-card { background: #ff0055 !important; border-color: #ffffff !important; box-shadow: 0 0 25px #ff0055 !important; }
+body.glitch-mode .gal-profile-card * { color: #ffffff !important; }
+body.glitch-mode .card-media-box { background: #000000 !important; }
+body.glitch-mode h1 { text-shadow: 0 0 10px #ffffff, 0 0 30px #ff0055, 0 0 60px #ff0055; }
+body.glitch-mode .menu-btn { border-color: #ff0055 !important; color: #ff0055 !important; }
+
+@keyframes flash-red {
+    0% { filter: saturate(1.2) brightness(1.0); }
+    100% { filter: saturate(1.5) brightness(0.85); }
+}
+
+/* ==========================================
+   ⛓️ 暴走警告ポエム専用・サイバーパンク演出（完全修正版）
+   ========================================== */
+.glitch-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(13, 2, 6, 0.98); 
+    
+    /* 🛠️ 重大修正：通常時は存在自体を完全に消し去り、重なりを防ぐ */
+    display: none; 
+    opacity: 0;
+    z-index: 9998; 
+    
+    justify-content: center; 
+    align-items: flex-start; 
+    transition: opacity 0.5s ease;
+    padding: 80px 20px; 
+    overflow-y: auto; 
+    overflow-x: hidden;
+}
+
+/* 🛠️ 暴走モードONの時だけ、最前面にブロックとして召喚する */
+body.glitch-mode #glitch-overlay {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ⛓️ 警告画面専用のサイバーなピンクスクロールバー */
+.glitch-screen::-webkit-scrollbar { width: 6px; }
+.glitch-screen::-webkit-scrollbar-track { background: #0d0206; }
+.glitch-screen::-webkit-scrollbar-thumb { background: #ff0055; border-radius: 3px; box-shadow: 0 0 10px #ff0055; }
+
+.glitch-poem-box {
+    max-width: 600px; width: 100%;
+    border: 2px dashed #ff0055;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 40px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 40px rgba(255, 0, 85, 0.4);
+    text-align: center;
+    animation: box-shake 0.3s infinite alternate; 
+    pointer-events: auto;
+}
+
+.glitch-title {
+    font-family: 'Orbitron', sans-serif !important;
+    color: #ff0055 !important;
+    font-size: 1.6rem !important;
+    text-shadow: 0 0 15px #ff0055 !important;
+    border-bottom: 2px dashed #ff0055 !important;
+    padding-bottom: 15px !important;
+    margin-bottom: 10px !important;
+}
+
+.glitch-status {
+    font-family: 'Orbitron', sans-serif;
+    color: #ffffff; font-size: 0.8rem; letter-spacing: 2px;
+    margin-bottom: 30px; opacity: 0.7;
+    animation: pulse 1s infinite alternate;
+}
+
+.glitch-body-text {
+    color: #f0e6e3; font-size: 0.95rem; line-height: 2.2;
+    text-align: left; max-width: 460px; margin: 0 auto;
+    font-weight: bold; letter-spacing: 1px;
+}
+
+.main-error { color: #ff0055; text-shadow: 0 0 8px rgba(255, 0, 85, 0.6); font-size: 1.05rem; margin-bottom: 15px; }
+.poem-spacer { height: 20px; }
+.no-rules { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.8); font-size: 1.1rem; }
+.revert-hint { font-size: 0.8rem; color: #ff0055; opacity: 0.6; text-align: center; margin-top: 25px; font-weight: normal; }
+
+.glitch-footer { margin-top: 35px; text-align: center; }
+.revert-btn {
+    background: transparent; border: 1px solid #ff0055; color: #ff0055;
+    padding: 10px 30px; font-family: 'Zen Maru Gothic'; font-weight: bold;
+    font-size: 1rem; border-radius: 4px; transition: all 0.2s;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+    cursor: none !important;
+}
+.revert-btn:hover {
+    background: #ff0055; color: #ffffff;
+    box-shadow: 0 0 20px #ff0055;
+}
+
+/* ─── アニメーション群 ─── */
+@keyframes box-shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    100% { transform: translate(-1px, -1px) rotate(0.2deg); }
+}
+@keyframes pulse {
+    0% { opacity: 0.4; } 100% { opacity: 1; }
+}
